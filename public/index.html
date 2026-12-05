@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8edef">
+  <title>Tiempo libre | Portal de vacaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio"><span class="brand-mark">✳</span><span>PERSONAS<span class="brand-sub">PORTAL INTERNO</span></span></a>
+      <nav><a class="nav-link active" href="#inicio">Inicio</a><a class="nav-link" href="#solicitud">Solicitudes</a><button class="nav-admin" id="admin-open">Acceso RH <span>↗</span></button></nav>
+    </header>
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-copy"><span class="eyebrow"><i></i> PORTAL DE TIEMPO LIBRE</span><h1>Tu tiempo,<br><em>bien cuidado.</em></h1><p>Consulta tus días disponibles y solicita tus vacaciones desde un solo lugar.</p><a class="hero-cta" href="#solicitud">Hacer una solicitud <span>↓</span></a></div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="arch"><div class="arch-inner"></div></div><div class="art-note"><span>✳</span><div><strong>Una pausa<br>también es avanzar.</strong><small>Cuida de ti.</small></div></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-dot dot-one"></div><div class="art-dot dot-two"></div></div>
+        <div class="hero-index">01 <span></span> 03</div>
+      </section>
+      <section class="content-grid" id="solicitud">
+        <div class="section-intro"><span class="eyebrow">EMPIEZA AQUÍ</span><h2>Planea tu<br><em>descanso.</em></h2><p>Revisa tu saldo con tu correo corporativo. Cuando estés listo, envía tu solicitud para revisión de Recursos Humanos.</p><div class="help-card"><span class="help-icon">✦</span><div><strong>Con tiempo, mejor</strong><p>Envía tu solicitud con al menos 7 días de anticipación.</p></div></div></div>
+        <div class="form-card">
+          <div class="card-heading"><div><span class="eyebrow">SOLICITUD DE VACACIONES</span><h3>Cuéntanos tus planes</h3></div><span class="step">01 <i>/</i> 02</span></div>
+          <form id="request-form">
+            <div class="field"><label for="fullName">Nombre completo</label><input id="fullName" name="fullName" placeholder="Tu nombre y apellido" required maxlength="180"></div>
+            <div class="field"><label for="email">Correo corporativo</label><div class="input-with-action"><input id="email" name="email" type="email" placeholder="nombre@empresa.com" required><button type="button" id="lookup">Consultar saldo <span>→</span></button></div></div>
+            <div id="balance" class="balance-box" hidden></div>
+            <div class="field-row"><div class="field"><label for="startDate">Primer día</label><input id="startDate" name="startDate" type="date" required></div><div class="field"><label for="endDate">Último día</label><input id="endDate" name="endDate" type="date" required></div></div>
+            <div class="field"><label for="comments">Comentarios</label><textarea id="comments" name="comments" rows="3" placeholder="¿Algo que debamos saber?" required></textarea></div>
+            <div class="form-foot"><span>Los campos marcados son necesarios.</span><button class="primary-button" type="submit">Enviar solicitud <span>↗</span></button></div>
+          </form>
+          <div id="form-message" class="notice" role="status" hidden></div>
+        </div>
+      </section>
+      <section class="bottom-band"><span>TIEMPO PARA TI, TRANQUILIDAD PARA TODOS</span><span>PERSONAS <i>✳</i></span></section>
+    </main>
+    <footer>© <span id="year"></span> Portal interno de Personas <span>Solicitudes sujetas a aprobación de Recursos Humanos</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="admin-modal" hidden>
+    <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <button class="modal-close" id="admin-close" aria-label="Cerrar">×</button>
+      <div id="admin-login"><span class="eyebrow">ÁREA RESTRINGIDA</span><h2 id="admin-title">Panel de <em>Recursos Humanos</em></h2><p>Ingresa tu clave de administrador para continuar.</p><form id="login-form"><label for="admin-key">Clave de acceso</label><input id="admin-key" type="password" autocomplete="current-password" required placeholder="Clave de administrador"><button class="primary-button" type="submit">Entrar <span>→</span></button></form><div id="login-message" class="notice" hidden></div></div>
+      <div id="admin-dashboard" hidden>
+        <div class="admin-title-row"><div><span class="eyebrow">GESTIÓN DE PERSONAS</span><h2>Panel de <em>vacaciones</em></h2></div><button id="logout" class="text-button">Salir ↗</button></div>
+        <div class="stats" id="stats"></div>
+        <div class="admin-tabs"><button class="tab active" data-tab="requests">Solicitudes</button><button class="tab" data-tab="employees">Saldos</button></div>
+        <div id="requests-panel"><div class="toolbar"><h3>Solicitudes recibidas</h3><select id="request-filter"><option value="">Todas</option><option value="pending">Pendientes</option><option value="approved">Aprobadas</option><option value="rejected">Rechazadas</option></select></div><div id="requests-list" class="request-list"></div></div>
+        <div id="employees-panel" hidden><div class="toolbar"><h3>Registro de saldos</h3></div><form id="employee-form" class="employee-form"><input name="fullName" placeholder="Nombre completo" required><input name="email" type="email" placeholder="Correo corporativo" required><input name="vacationDays" type="number" min="0" step="1" placeholder="Días vacaciones" required><input name="sickDays" type="number" min="0" step="1" placeholder="Días enfermedad" value="0" required><button class="primary-button" type="submit">Guardar saldo <span>+</span></button></form><div id="employees-list" class="employees-list"></div></div>
+        <div id="admin-message" class="notice" hidden></div>
+      </div>
+    </section>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
